@@ -53,7 +53,7 @@ export const config = {
       name: "PRODUKTNAMN 1",
       description:
         "PRODUKTBESKRIVNING. Ett par meningar om material, passform och känsla. Byt ut mig i config.ts.",
-      price: 0, // kronor, t.ex. 499
+      price: 199, // kronor
       images: ["/placeholder/product-1.svg"],
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: ["Färg 1", "Färg 2"],
@@ -63,7 +63,7 @@ export const config = {
       name: "PRODUKTNAMN 2",
       description:
         "PRODUKTBESKRIVNING. Ett par meningar om material, passform och känsla. Byt ut mig i config.ts.",
-      price: 0,
+      price: 199,
       images: ["/placeholder/product-2.svg"],
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: ["Färg 1", "Färg 2"],
@@ -73,7 +73,7 @@ export const config = {
       name: "PRODUKTNAMN 3",
       description:
         "PRODUKTBESKRIVNING. Ett par meningar om material, passform och känsla. Byt ut mig i config.ts.",
-      price: 0,
+      price: 199,
       images: ["/placeholder/product-3.svg"],
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: ["Färg 1", "Färg 2"],
@@ -83,7 +83,7 @@ export const config = {
       name: "PRODUKTNAMN 4",
       description:
         "PRODUKTBESKRIVNING. Ett par meningar om material, passform och känsla. Byt ut mig i config.ts.",
-      price: 0,
+      price: 199,
       images: ["/placeholder/product-4.svg"],
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: ["Färg 1", "Färg 2"],
@@ -93,7 +93,7 @@ export const config = {
       name: "PRODUKTNAMN 5",
       description:
         "PRODUKTBESKRIVNING. Ett par meningar om material, passform och känsla. Byt ut mig i config.ts.",
-      price: 0,
+      price: 199,
       images: ["/placeholder/product-5.svg"],
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: ["Färg 1", "Färg 2"],
@@ -103,7 +103,7 @@ export const config = {
       name: "PRODUKTNAMN 6",
       description:
         "PRODUKTBESKRIVNING. Ett par meningar om material, passform och känsla. Byt ut mig i config.ts.",
-      price: 0,
+      price: 199,
       images: ["/placeholder/product-6.svg"],
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: ["Färg 1", "Färg 2"],
