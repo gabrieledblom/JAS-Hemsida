@@ -51,6 +51,15 @@ export async function POST(req: Request) {
       );
     }
 
+    // Stripe kräver ett minsta belopp (ca 3 kr) — fångar även placeholder-
+    // produkter där price fortfarande är 0 i config.ts.
+    if (product.price <= 0) {
+      return NextResponse.json(
+        { error: `"${product.name}" saknar pris. Fyll i price (i kronor) i src/config.ts.` },
+        { status: 400 },
+      );
+    }
+
     const quantity = Math.max(1, Math.min(99, Math.floor(item.quantity ?? 1)));
 
     lineItems.push({
