@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
+  <rect width="1200" height="1600" fill="#E5E5E3"/>
+  <rect x="24" y="24" width="1152" height="1552" fill="none" stroke="#C9C9C6" stroke-width="2" stroke-dasharray="10 10"/>
+  <text x="600" y="780" font-family="ui-sans-serif, system-ui, sans-serif" font-size="52" fill="#9A9A97" text-anchor="middle" letter-spacing="6">PRODUKTBILD 4</text>
+  <text x="600" y="850" font-family="ui-sans-serif, system-ui, sans-serif" font-size="34" fill="#B3B3B0" text-anchor="middle" letter-spacing="3">3:4 (1200 x 1600)</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1100" width="2000" height="1100">
+  <rect width="2000" height="1100" fill="#DDDDDA"/>
+  <rect x="24" y="24" width="1952" height="1052" fill="none" stroke="#C2C2BF" stroke-width="2" stroke-dasharray="10 10"/>
+  <text x="1000" y="540" font-family="ui-sans-serif, system-ui, sans-serif" font-size="56" fill="#96968F" text-anchor="middle" letter-spacing="6">KAMPANJBILD</text>
+  <text x="1000" y="615" font-family="ui-sans-serif, system-ui, sans-serif" font-size="34" fill="#ABABA6" text-anchor="middle" letter-spacing="3">Bred (2000 x 1100)</text>
+</svg>
