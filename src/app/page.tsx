@@ -82,7 +82,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-8 md:pb-28">
         <div className="grid gap-4 md:grid-cols-12 md:gap-6">
           <Reveal className="md:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-card bg-pop p-7 text-[#0E0E0E] sm:p-9">
+            <div className="flex h-full flex-col justify-between hairline rounded-card border bg-accent p-7 sm:p-9">
               <Sparkle className="w-9" />
               <div className="mt-14 md:mt-20">
                 <p className="display text-[clamp(1.6rem,4.5vw,2.4rem)]">450 gram</p>
@@ -124,7 +124,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 6. Avslut: mörkt block som går ihop med sidfoten ─── */}
-      <section className="bg-[#0E0E0E] px-4 pb-16 pt-20 text-[#F4F4F1] sm:px-8 md:pb-24 md:pt-28">
+      <section className="bg-[#0E0E0E] px-4 pb-16 pt-20 text-[#FFFFFF] sm:px-8 md:pb-24 md:pt-28">
         <div className="mx-auto max-w-[1400px]">
           <Reveal>
             <Lockup className="w-full max-w-4xl" title={`${config.brand.name} logotyp`} />
@@ -136,7 +136,7 @@ export default function HomePage() {
               </p>
               <Link
                 href="/shop"
-                className="label-wide group inline-flex w-fit items-center gap-2.5 rounded-full bg-pop px-7 py-4 text-[#0E0E0E] transition-opacity hover:opacity-90"
+                className="label-wide group inline-flex w-fit items-center gap-2.5 rounded-full bg-[#FFFFFF] px-7 py-4 text-[#0E0E0E] transition-opacity hover:opacity-90"
               >
                 Till butiken
                 <ArrowRight

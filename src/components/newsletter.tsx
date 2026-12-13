@@ -47,7 +47,7 @@ export function Newsletter() {
   if (status === "done") {
     return (
       <p className="flex items-center gap-2.5 text-sm" role="status">
-        <Check size={18} weight="bold" className="text-pop" aria-hidden />
+        <Check size={18} weight="bold" className="text-[#FFFFFF]" aria-hidden />
         Tack. Du är med på listan.
       </p>
     );

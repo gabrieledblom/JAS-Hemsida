@@ -56,17 +56,22 @@ export const config = {
     /** Huvudfärg: text, knappar, mörka ytor. */
     primary: "#0E0E0E",
     /** Lugn accentyta bakom bilder och kort. */
-    accent: "#E8E8E2",
+    accent: "#F2F2F0",
     /** Sidans bakgrund. */
-    background: "#F4F4F1",
-    /** Signalfärg. Används sparsamt: stjärnan, hover, badges. */
-    pop: "#DFFF4F",
+    background: "#FFFFFF",
+    /**
+     *  Framhävd yta: badges, mätare, enstaka kort. Just nu samma svarta
+     *  som primary, så uttrycket är helt svartvitt. Vill du ha en
+     *  signalfärg senare räcker det att byta hex:en här (och i dark) —
+     *  text ovanpå ytan ritas alltid i bakgrundsfärgen.
+     */
+    pop: "#0E0E0E",
     /** Samma roller i mörkt läge (följer systemets inställning). */
     dark: {
-      primary: "#F4F4F1",
-      accent: "#232320",
-      background: "#121211",
-      pop: "#DFFF4F",
+      primary: "#FFFFFF",
+      accent: "#1C1C1C",
+      background: "#0E0E0E",
+      pop: "#FFFFFF",
     },
   },
 

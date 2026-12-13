@@ -34,7 +34,12 @@ Filen har tre delar.
 
 ### `theme`
 Fyra färger för ljust läge och fyra för mörkt (`theme.dark`):
-`primary` (text/knappar), `background`, `accent` (lugna ytor) och `pop` (signalfärgen).
+`primary` (text/knappar), `background`, `accent` (lugna ytor) och `pop`
+(framhävda ytor: Nyhet-märket, varukorgens fraktmätare).
+
+Paletten är helt svartvit just nu: `pop` har samma hex som `primary`, och
+text ovanpå en pop-yta ritas alltid i bakgrundsfärgen. Vill du ha en
+signalfärg igen räcker det att byta `pop` i både ljust och mörkt läge.
 De skrivs in som CSS-variabler i `layout.tsx` och plockas upp av Tailwind som
 `text-primary`, `bg-surface`, `bg-accent`, `bg-pop`. Byter du dem här byter hela
 sajten färg — mörkt läge följer automatiskt systeminställningen.
@@ -80,6 +85,11 @@ Byt ut dem mot riktiga foton innan lansering.
 
 Lägg dina egna filer i `/public/` och peka om `images` i `config.ts`.
 Behåll proportionerna, annars beskärs bilderna.
+
+En sak att tänka på om du gör egna platthållare: ingen bild får ha exakt
+samma ton som sidbakgrunden, varken `#FFFFFF` (ljust läge) eller `#0E0E0E`
+(mörkt), annars försvinner den. Plattorna ligger därför mellan `#242422`
+och `#EDEDEA` och har en hårfin kant.
 
 ---
 

@@ -82,7 +82,7 @@ export function Nav() {
             >
               <Bag size={22} aria-hidden />
               {count > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-pop px-1 text-[11px] font-bold tabular-nums text-[#0E0E0E]">
+                <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-pop px-1 text-[11px] font-bold tabular-nums text-surface">
                   {count}
                 </span>
               )}

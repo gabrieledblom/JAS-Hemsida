@@ -32,7 +32,7 @@ export function ProductCard({
         </div>
 
         {product.isNew && (
-          <span className="label-wide absolute right-3 top-3 rounded-full bg-pop px-3 py-1.5 text-[#0E0E0E]">
+          <span className="label-wide absolute right-3 top-3 rounded-full bg-pop px-3 py-1.5 text-surface ring-2 ring-surface">
             Nyhet
           </span>
         )}

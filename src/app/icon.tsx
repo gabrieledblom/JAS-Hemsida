@@ -3,7 +3,7 @@ import { config } from "@/config";
 import { Sparkle } from "@/components/brand/marks";
 
 /*
-  Favicon: varumärkets stjärna i signalfärg på mörk platta.
+  Favicon: varumärkets stjärna i bakgrundsfärgen på mörk platta.
   Genereras ur config, så den följer med om temat ändras.
 */
 export const size = { width: 32, height: 32 };
@@ -20,7 +20,7 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           background: config.theme.primary,
-          color: config.theme.pop,
+          color: config.theme.background,
           borderRadius: 7,
         }}
       >

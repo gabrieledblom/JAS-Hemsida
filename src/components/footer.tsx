@@ -10,7 +10,7 @@ import { Newsletter } from "@/components/newsletter";
 */
 export function Footer() {
   return (
-    <footer className="bg-[#0E0E0E] text-[#F4F4F1]">
+    <footer className="bg-[#0E0E0E] text-[#FFFFFF]">
       <div className="mx-auto max-w-[1400px] px-4 pb-28 pt-16 sm:px-8 md:pb-10 md:pt-20">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
@@ -66,7 +66,7 @@ export function Footer() {
         {/* Stor ordbild som avslut, med stjärnan som prick över slutet. */}
         <div className="relative mt-14 md:mt-20">
           <Wordmark className="w-full opacity-[0.14]" />
-          <Sparkle className="spin-slow absolute -top-3 right-0 w-8 text-pop sm:w-12" />
+          <Sparkle className="spin-slow absolute -top-3 right-0 w-8 text-[#FFFFFF] sm:w-12" />
         </div>
 
         <div className="hairline mt-8 flex flex-col gap-2 border-t border-white/15 pt-6 text-[11px] opacity-50 sm:flex-row sm:justify-between">
