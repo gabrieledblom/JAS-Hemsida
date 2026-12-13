@@ -40,18 +40,14 @@ export const metadata: Metadata = {
 };
 
 /*
-  Temafärgerna ur config blir CSS-variabler. Mörkt läge följer systemets
-  inställning och byter bara ut värdena — alla komponenter använder samma
+  Temafärgerna ur config blir CSS-variabler. Alla komponenter använder samma
   tokens, så ingen komponent behöver veta vilket läge som är aktivt.
+
+  Mörkt läge är avstängt via config.theme.followSystemDarkMode. Med den på
+  false ritas bara :root, och bakgrunden är vit för alla besökare oavsett
+  vad deras system står på.
 */
-const themeCss = `
-:root {
-  --primary: ${config.theme.primary};
-  --accent: ${config.theme.accent};
-  --background: ${config.theme.background};
-  --pop: ${config.theme.pop};
-  color-scheme: light;
-}
+const darkCss = `
 @media (prefers-color-scheme: dark) {
   :root {
     --primary: ${config.theme.dark.primary};
@@ -61,6 +57,15 @@ const themeCss = `
     color-scheme: dark;
   }
 }`;
+
+const themeCss = `
+:root {
+  --primary: ${config.theme.primary};
+  --accent: ${config.theme.accent};
+  --background: ${config.theme.background};
+  --pop: ${config.theme.pop};
+  color-scheme: light;
+}${config.theme.followSystemDarkMode ? darkCss : ""}`;
 
 /** Organisationsdata för sökmotorer. */
 const orgJsonLd = {

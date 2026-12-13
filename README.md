@@ -37,12 +37,17 @@ Fyra färger för ljust läge och fyra för mörkt (`theme.dark`):
 `primary` (text/knappar), `background`, `accent` (lugna ytor) och `pop`
 (framhävda ytor: Nyhet-märket, varukorgens fraktmätare).
 
-Paletten är helt svartvit just nu: `pop` har samma hex som `primary`, och
+Paletten är helt svartvit: `pop` har samma hex som `primary`, och
 text ovanpå en pop-yta ritas alltid i bakgrundsfärgen. Vill du ha en
 signalfärg igen räcker det att byta `pop` i både ljust och mörkt läge.
 De skrivs in som CSS-variabler i `layout.tsx` och plockas upp av Tailwind som
 `text-primary`, `bg-surface`, `bg-accent`, `bg-pop`. Byter du dem här byter hela
-sajten färg — mörkt läge följer automatiskt systeminställningen.
+sajten färg.
+
+**Mörkt läge är avstängt.** `theme.followSystemDarkMode` står på `false`, vilket
+betyder att bakgrunden är vit för alla besökare oavsett vad deras telefon eller
+webbläsare är inställd på. Sätt den till `true` om du vill att sajten ska följa
+systemets inställning — då används färgerna under `theme.dark`.
 
 ### `shipping`
 ```ts

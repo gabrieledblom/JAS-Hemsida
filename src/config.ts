@@ -66,7 +66,14 @@ export const config = {
      *  text ovanpå ytan ritas alltid i bakgrundsfärgen.
      */
     pop: "#0E0E0E",
-    /** Samma roller i mörkt läge (följer systemets inställning). */
+    /**
+     *  Mörkt läge. Står den på false är bakgrunden alltid vit, oavsett vad
+     *  besökarens telefon eller webbläsare är inställd på. Sätt den till
+     *  true om du vill att sajten ska följa systemets inställning igen —
+     *  färgerna nedan används bara då.
+     */
+    followSystemDarkMode: false,
+    /** Samma roller i mörkt läge. Används bara om flaggan ovan är true. */
     dark: {
       primary: "#FFFFFF",
       accent: "#1C1C1C",
