@@ -2,10 +2,11 @@
 
 /*
   Varukorgens state. Ren React Context — ingen localStorage/sessionStorage,
-  helt enligt kravspecen. Korgen lever så länge fliken är öppen.
+  enligt kravspecen. Korgen lever så länge fliken är öppen.
 
-  En rad i korgen identifieras av produkt + storlek + färg, så samma plagg
-  i två storlekar blir två separata rader.
+  En rad identifieras av produkt + storlek + färg, så samma plagg i två
+  storlekar blir två separata rader. Priserna slås alltid upp ur config —
+  korgen lagrar aldrig egna belopp.
 */
 
 import {
@@ -16,102 +17,135 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { config } from "@/config";
 import { getProduct } from "@/lib/products";
 
-export type CartItem = {
+export type CartLine = {
   productId: string;
   size: string;
   color: string;
   quantity: number;
 };
 
+type LineKey = Omit<CartLine, "quantity">;
+
 type CartContextValue = {
-  items: CartItem[];
-  /** Antal plagg totalt (summan av quantity) — visas som badge i nav. */
+  items: CartLine[];
+  /** Antal plagg totalt — visas som badge i navigationen. */
   count: number;
-  /** Totalsumma i kronor, beräknad från config-priserna. */
+  /** Varornas summa i kronor, före frakt. */
+  subtotal: number;
+  /** Fraktkostnad i kronor (0 när gränsen för fri frakt är passerad). */
+  shipping: number;
+  /** Kronor kvar till fri frakt, 0 när den redan är uppnådd. */
+  toFreeShipping: number;
   total: number;
   isOpen: boolean;
+  /** Senaste tillagda plagget, för uppläsning i skärmläsare. */
+  announcement: string;
   openCart: () => void;
   closeCart: () => void;
-  addItem: (item: Omit<CartItem, "quantity">) => void;
-  removeItem: (item: Omit<CartItem, "quantity">) => void;
-  setQuantity: (item: Omit<CartItem, "quantity">, quantity: number) => void;
+  addItem: (item: LineKey, quantity?: number) => void;
+  removeItem: (item: LineKey) => void;
+  setQuantity: (item: LineKey, quantity: number) => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-/** Två rader räknas som samma om produkt, storlek och färg matchar. */
-function sameLine(a: Omit<CartItem, "quantity">, b: Omit<CartItem, "quantity">) {
+/** Två rader är samma om produkt, storlek och färg matchar. */
+function sameLine(a: LineKey, b: LineKey) {
   return a.productId === b.productId && a.size === b.size && a.color === b.color;
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [items, setItems] = useState<CartLine[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
 
   const openCart = useCallback(() => setIsOpen(true), []);
   const closeCart = useCallback(() => setIsOpen(false), []);
 
-  const addItem = useCallback((item: Omit<CartItem, "quantity">) => {
+  const addItem = useCallback((item: LineKey, quantity = 1) => {
     setItems((prev) => {
       const existing = prev.find((line) => sameLine(line, item));
       if (existing) {
         return prev.map((line) =>
-          sameLine(line, item) ? { ...line, quantity: line.quantity + 1 } : line,
+          sameLine(line, item)
+            ? { ...line, quantity: line.quantity + quantity }
+            : line,
         );
       }
-      return [...prev, { ...item, quantity: 1 }];
+      return [...prev, { ...item, quantity }];
     });
-    // Öppna korgen direkt så användaren får bekräftelse på att plagget lades till.
+
+    const product = getProduct(item.productId);
+    setAnnouncement(
+      `${product?.name ?? "Plagget"} i storlek ${item.size} lades i varukorgen.`,
+    );
+    // Öppna korgen direkt — användaren får bekräftelse på att plagget kom med.
     setIsOpen(true);
   }, []);
 
-  const removeItem = useCallback((item: Omit<CartItem, "quantity">) => {
+  const removeItem = useCallback((item: LineKey) => {
     setItems((prev) => prev.filter((line) => !sameLine(line, item)));
   }, []);
 
   const setQuantity = useCallback(
-    (item: Omit<CartItem, "quantity">, quantity: number) => {
+    (item: LineKey, quantity: number) => {
       if (quantity < 1) {
         removeItem(item);
         return;
       }
       setItems((prev) =>
-        prev.map((line) => (sameLine(line, item) ? { ...line, quantity } : line)),
+        prev.map((line) =>
+          sameLine(line, item) ? { ...line, quantity: Math.min(quantity, 99) } : line,
+        ),
       );
     },
     [removeItem],
   );
 
-  const { count, total } = useMemo(() => {
+  const totals = useMemo(() => {
     let count = 0;
-    let total = 0;
+    let subtotal = 0;
     for (const line of items) {
       count += line.quantity;
-      // Priset slås alltid upp i config — korgen lagrar aldrig egna priser.
       const product = getProduct(line.productId);
-      if (product) total += product.price * line.quantity;
+      if (product) subtotal += product.price * line.quantity;
     }
-    return { count, total };
+
+    const { fee, freeAbove } = config.shipping;
+    const qualifies = subtotal >= freeAbove || subtotal === 0;
+    const shipping = qualifies ? 0 : fee;
+    const toFreeShipping = Math.max(0, freeAbove - subtotal);
+
+    return { count, subtotal, shipping, toFreeShipping, total: subtotal + shipping };
   }, [items]);
 
   const value = useMemo(
     () => ({
       items,
-      count,
-      total,
+      ...totals,
       isOpen,
+      announcement,
       openCart,
       closeCart,
       addItem,
       removeItem,
       setQuantity,
     }),
-    [items, count, total, isOpen, openCart, closeCart, addItem, removeItem, setQuantity],
+    [items, totals, isOpen, announcement, openCart, closeCart, addItem, removeItem, setQuantity],
   );
 
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+  return (
+    <CartContext.Provider value={value}>
+      {children}
+      {/* Skärmläsare får besked när något läggs i korgen, utan att synas visuellt. */}
+      <p role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
+    </CartContext.Provider>
+  );
 }
 
 export function useCart(): CartContextValue {

@@ -1,11 +1,10 @@
-# Klädbutik – e-handelstemplate
+# Jaxom
 
-En färdig e-handelssajt för ett klädmärke, byggd som **template**: allt
-varumärkesspecifikt (namn, färger, produkter, kontaktuppgifter) bor i **en
-enda fil** – `src/config.ts`. Fyll i den, byt ut placeholder-bilderna, klart.
+Webbshop för ett klädmärke. Next.js (App Router) + TypeScript, Tailwind CSS v4,
+Framer Motion och Stripe Checkout i **testläge**.
 
-**Stack:** Next.js (App Router) + TypeScript, Tailwind CSS v4, Framer Motion,
-Stripe Checkout (testläge). Mobile-first.
+Allt som är varumärkesspecifikt — namn, text, färger, frakt och hela sortimentet —
+ligger i **en enda fil**: `src/config.ts`. Inga komponenter hårdkodar något av det.
 
 ---
 
@@ -13,89 +12,169 @@ Stripe Checkout (testläge). Mobile-first.
 
 ```bash
 npm install
-npm run dev        # → http://localhost:3000
+cp .env.local.example .env.local   # fyll i dina Stripe-testnycklar
+npm run dev                        # http://localhost:3000
 ```
 
-## 1. Fyll i config.ts
+---
 
-Öppna `src/config.ts`. Alla placeholders är i VERSALER så de är lätta att hitta:
+## 1. Fyll i `src/config.ts`
 
-| Fält | Vad du fyller i |
-|---|---|
-| `brand.name` | Varumärkesnamnet (visas i nav, marquee, footer, sidtitel) |
-| `brand.tagline` | Slogan (blir hero-rubriken) |
-| `brand.logo` | Sökväg till din logga i `/public` |
-| `brand.email` / `brand.instagram` | Kontaktlänkar i footern |
-| `theme.primary` | Huvudfärg: text, knappar, mörka ytor |
-| `theme.accent` | Lugn accentyta bakom bilder m.m. |
-| `theme.background` | Sajtens bakgrundsfärg |
-| `products` | Produkterna – **priser i KRONOR** (t.ex. `499`), inte öre |
+Filen har tre delar.
 
-Inget annat behöver röras: komponenterna läser allt härifrån.
+### `brand`
+| Fält | Vad det styr |
+| --- | --- |
+| `name` | Visas i nav, sidfot, titlar och strukturerad data |
+| `tagline` | Hero-rubriken på startsidan |
+| `story` | Kort underrubrik i heron (håll den på ~15 ord) |
+| `manifesto` | Längre text i avsnittet "Få plagg, gjorda ordentligt" |
+| `email`, `instagram` | Kontaktlänkar i sidfoten |
+| `logo` | Sökväg till logotypen, se *Logotyp* nedan |
 
-## 2. Lägg in bilder
+### `theme`
+Fyra färger för ljust läge och fyra för mörkt (`theme.dark`):
+`primary` (text/knappar), `background`, `accent` (lugna ytor) och `pop` (signalfärgen).
+De skrivs in som CSS-variabler i `layout.tsx` och plockas upp av Tailwind som
+`text-primary`, `bg-surface`, `bg-accent`, `bg-pop`. Byter du dem här byter hela
+sajten färg — mörkt läge följer automatiskt systeminställningen.
 
-- Placeholder-bilderna ligger i `/public/placeholder/` (grå rutor).
-- Lägg riktiga bilder i t.ex. `/public/products/` och uppdatera sökvägarna i
-  `config.ts` (`images: ["/products/hoodie-1.jpg"]`).
-- **Produktbilder ska vara stående 3:4**, t.ex. 1200 × 1600 px.
-- Kampanjbilden på startsidan (`/placeholder/wide.svg`) byts i
-  `src/app/page.tsx` – gärna ca 2000 × 1100 px.
+### `shipping`
+```ts
+shipping: { fee: 59, freeAbove: 800 }   // kronor
+```
+Styr fraktraden i varukorgen, "handla för X kr till"-mätaren **och** fraktsatsen
+som skickas till Stripe. Ändra på ett ställe, så stämmer kassan.
 
-## 3. Stripe (TESTLÄGE)
+### `products`
+```ts
+{
+  id: "orbit-hoodie",          // används i URL:en /product/orbit-hoodie
+  name: "Orbit Hoodie",
+  description: "…",            // visas överst på produktsidan
+  price: 199,                  // I KRONOR. Stripe får priset × 100 (öre).
+  images: ["/placeholder/product-1.svg"],
+  sizes: ["XS","S","M","L","XL"],   // ["One size"] förväljs automatiskt
+  colors: ["Svart","Benvit","Mossgrön"],
+  category: "Överdelar",       // kategorierna i butiksfiltret byggs av dessa
+  details: ["450 g/m² borstad bomull", "…"],
+  isNew: true,                 // ger "Nyhet"-märket
+}
+```
 
-1. Kopiera `.env.local.example` → `.env.local`.
-2. Hämta din **testnyckel** (`sk_test_...`) på
-   [dashboard.stripe.com/test/apikeys](https://dashboard.stripe.com/test/apikeys)
-   och lägg den i `STRIPE_SECRET_KEY`.
-3. Starta webhook-lyssnaren lokalt med Stripe CLI:
+`categories` längst ned i filen räknas fram automatiskt ur produkterna — du
+behöver aldrig underhålla någon separat lista.
 
-   ```bash
-   stripe listen --forward-to localhost:3000/api/webhook
-   ```
+---
 
-   CLI:n skriver ut en `whsec_...`-hemlighet – lägg den i
-   `STRIPE_WEBHOOK_SECRET` i `.env.local` och starta om `npm run dev`.
+## 2. Bilder
 
-4. Testa ett köp med Stripes testkort:
+Produktbilderna i `/public/placeholder/` är **platshållare**, inte färdig grafik.
+Byt ut dem mot riktiga foton innan lansering.
 
-   | Kortnummer | Utgång | CVC |
-   |---|---|---|
-   | `4242 4242 4242 4242` | valfritt framtida datum | valfria 3 siffror |
+| Fil | Format | Används till |
+| --- | --- | --- |
+| `product-1…6.svg` | 3:4 | Produktkort och produktsidor |
+| `editorial.svg` | 4:5 | Varumärkesavsnittet på startsidan |
+| `wide.svg` | 20:11 | Kampanjrutan i bento-rutnätet |
 
-**Viktigt om betalflödet:**
-- `/success` bevisar INTE att betalningen gick igenom – den sidan kan vem som
-  helst surfa till. **Webhooken är sanningen**: ordern är betald först när
-  `checkout.session.completed` kommer in med giltig signatur i
-  `src/app/api/webhook/route.ts`. Där finns en markerad TODO-kommentar för
-  orderhantering/mejlkvitto.
-- Priserna slås alltid upp server-side från `config.ts` i
-  `src/app/api/checkout/route.ts` – klienten kan aldrig påverka beloppet.
-  Stripe räknar i **öre**, så kronpriset multipliceras med 100 där.
-- Kör **inga live-nycklar** förrän sajten är redo. Allt är byggt för testläge.
+Lägg dina egna filer i `/public/` och peka om `images` i `config.ts`.
+Behåll proportionerna, annars beskärs bilderna.
+
+---
+
+## 3. Logotyp
+
+Logotypen finns både som React-komponenter och som fristående filer.
+
+- `src/components/brand/marks.tsx` — `<Lockup>`, `<Wordmark>`, `<Sparkle>`.
+  Alla ritas med `fill="currentColor"`, så de ärver textfärgen och funkar i
+  både ljust och mörkt läge utan egna varianter.
+- `public/brand/logo.svg`, `wordmark.svg`, `sparkle.svg` — för externt bruk.
+
+Favicon (`src/app/icon.tsx`) och delningsbilden (`src/app/opengraph-image.tsx`)
+genereras ur samma märken, så de följer med automatiskt om logotypen byts.
+
+---
+
+## 4. Stripe (testläge)
+
+```bash
+npm install stripe   # redan med i package.json
+```
+
+`.env.local`:
+```
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+### Webhook lokalt
+```bash
+stripe login
+stripe listen --forward-to localhost:3000/api/webhook
+```
+Kommandot skriver ut en `whsec_...` — lägg den i `STRIPE_WEBHOOK_SECRET`
+och starta om dev-servern.
+
+### Testkort
+`4242 4242 4242 4242`, valfritt framtida utgångsdatum, valfri CVC och postnummer.
+
+### Så hänger det ihop
+- `src/app/api/checkout/route.ts` skapar sessionen. Klienten skickar **bara**
+  `{ productId, size, color, quantity }` — priserna slås alltid upp ur
+  `config.ts` på servern, så ett manipulerat anrop kan aldrig ändra beloppet.
+  Beloppen räknas om till öre (`price × 100`). Frakten läggs på enligt
+  `config.shipping`.
+- `src/app/api/webhook/route.ts` läser **rå** body med `req.text()` och
+  verifierar signaturen med `stripe.webhooks.constructEvent`. I
+  `checkout.session.completed` finns en tydligt markerad plats för
+  orderhantering och kvittoutskick.
+
+> **Litar aldrig på `/success` för att bekräfta betalning.** Den sidan är bara en
+> kvittering till kunden. Webhooken är sanningen.
+
+Inga live-nycklar används. Allt ligger i testläge tills du själv byter.
+
+---
+
+## 5. Det som återstår innan lansering
+
+- [ ] Riktiga produktfoton i stället för platshållarna
+- [ ] `STRIPE_WEBHOOK_SECRET` ifylld och webhooken testad
+- [ ] Koppla in en e-postleverantör i `src/components/newsletter.tsx`
+      (det finns en `TODO` på rätt rad; formuläret simulerar just nu bara ett svar)
+- [ ] Orderhantering och kvittomejl i webhookens `checkout.session.completed`
+- [ ] Sätt `NEXT_PUBLIC_SITE_URL` till den skarpa domänen (styr sitemap, OG och redirect-URL:er)
+- [ ] Se över priserna i `config.ts` — alla produkter ligger på 199 kr som teststartläge
+
+---
 
 ## Struktur
 
 ```
 src/
-  config.ts                  ← ENDA källan till varumärke/tema/produkter
+  config.ts                  ← allt varumärkesspecifikt
   app/
-    page.tsx                 ← Landning: hero, marquee, utvalda plagg, kampanj
-    shop/page.tsx            ← Produktgrid
-    product/[id]/page.tsx    ← Produktdetalj (storlek, färg, lägg i varukorg)
-    success/ cancel/         ← Retursidor efter Stripe Checkout
-    api/checkout/route.ts    ← Skapar Stripe Checkout Session
-    api/webhook/route.ts     ← Verifierar betalningar (rå body + signatur)
+    page.tsx                 startsida
+    shop/page.tsx            butik med kategori- och sorteringsfilter (vanliga länkar, funkar utan JS)
+    product/[id]/page.tsx    produktsida
+    success/ cancel/         efter kassan
+    api/checkout/route.ts    skapar Stripe-session
+    api/webhook/route.ts     tar emot Stripe-event
+    icon.tsx opengraph-image.tsx sitemap.ts robots.ts
   components/
-    cart-context.tsx         ← Varukorgens state (React Context, ingen lagring)
-    cart-drawer.tsx          ← Varukorg som slide-over med spring-fysik
-    nav / footer / hero / marquee / product-card / product-details / reveal
+    brand/marks.tsx          logotypen som SVG-komponenter
+    cart-context.tsx         varukorgens state (React Context, ingen browser-storage)
+    cart-drawer.tsx          varukorgen som slide-over
+    product-details.tsx      storlek, färg, antal, klistrad köpknapp på mobil
+    …
 ```
 
-## Bra att veta
+## Tillgänglighet
 
-- **Varukorgen** lever i React-state (ingen localStorage) – den töms vid
-  sidomladdning. Det är medvetet enligt kravspecen.
-- **Rörelser** respekterar `prefers-reduced-motion` överallt.
-- **Mobil först:** hela flödet (butik → produkt → varukorg → checkout) är
-  byggt och testat för mobilbredd.
+Varje vy är granskad med axe (startsida, butik, produktsida, varukorg öppen,
+mobilmeny öppen, success och cancel) utan anmärkningar. Varukorgen har
+fokusfälla, stängs med Escape och lämnar tillbaka fokus till knappen som
+öppnade den. All rörelse respekterar `prefers-reduced-motion`.

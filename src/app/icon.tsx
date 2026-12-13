@@ -1,11 +1,11 @@
 import { ImageResponse } from "next/og";
 import { config } from "@/config";
+import { Sparkle } from "@/components/brand/marks";
 
 /*
-  Favicon genereras från config: varumärkets initial på temats huvudfärg.
-  Byts automatiskt när brand.name/theme ändras — ingen bildfil behövs.
+  Favicon: varumärkets stjärna i signalfärg på mörk platta.
+  Genereras ur config, så den följer med om temat ändras.
 */
-
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
@@ -20,14 +20,11 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           background: config.theme.primary,
-          color: config.theme.background,
+          color: config.theme.pop,
           borderRadius: 7,
-          fontSize: 19,
-          fontWeight: 700,
-          fontFamily: "sans-serif",
         }}
       >
-        {config.brand.name.trim().charAt(0).toUpperCase()}
+        <Sparkle style={{ width: 24, height: 24 }} />
       </div>
     ),
     size,

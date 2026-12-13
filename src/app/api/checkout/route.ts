@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getProduct } from "@/lib/products";
+import { config } from "@/config";
 
 /*
   Skapar en Stripe Checkout Session (TESTLÄGE).
@@ -82,6 +83,15 @@ export async function POST(req: Request) {
     });
   }
 
+  // Frakten raknas ut pa servern enligt samma regel som varukorgen visar,
+  // sa att beloppet i kassan alltid stammer med det kunden sag.
+  const subtotal = lineItems.reduce(
+    (sum, li) => sum + (li.price_data?.unit_amount ?? 0) * (li.quantity ?? 1),
+    0,
+  );
+  const shippingOre =
+    subtotal >= config.shipping.freeAbove * 100 ? 0 : Math.round(config.shipping.fee * 100);
+
   // Basadress för redirect-URL:erna. I produktion: sätt NEXT_PUBLIC_SITE_URL.
   const origin =
     req.headers.get("origin") ??
@@ -96,6 +106,15 @@ export async function POST(req: Request) {
       cancel_url: `${origin}/cancel`,
       // Frakt till Sverige — utöka listan när ni skeppar till fler länder.
       shipping_address_collection: { allowed_countries: ["SE"] },
+      shipping_options: [
+        {
+          shipping_rate_data: {
+            type: "fixed_amount",
+            fixed_amount: { amount: shippingOre, currency: "sek" },
+            display_name: shippingOre === 0 ? "Fri frakt" : "Frakt inom Sverige",
+          },
+        },
+      ],
     });
 
     return NextResponse.json({ url: session.url });

@@ -1,20 +1,31 @@
 @import "tailwindcss";
 
 /*
-  Tema-tokens.
-  Färgvärdena sätts som CSS-variabler i layout.tsx, direkt från src/config.ts.
-  Tailwind-klasser som bg-primary / text-primary / bg-accent / bg-surface
-  följer alltså automatiskt config.theme — inga hårdkodade färger i komponenter.
+  ── Designsystem ──────────────────────────────────────────────
+  Färgerna sätts som CSS-variabler i layout.tsx, direkt ur config.ts.
+  Tailwind-klasserna nedan (bg-primary, text-pop, bg-surface ...) pekar
+  på samma variabler, så hela sajten följer config utan hårdkodade värden.
+
+  Formspråk, bestämt av logotypen (rund, bubblig, groovy):
+    · Radier: knappar och taggar helt runda, kort 20px, fält 14px.
+    · Typografi: Archivo med breddaxel. Display = expanderad + tung + versal.
+    · Signalfärgen (pop) används sparsamt: stjärnan, hover, badges.
 */
 @theme inline {
   --color-primary: var(--primary);
   --color-accent: var(--accent);
   --color-surface: var(--background);
+  --color-pop: var(--pop);
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 20px;
+  --radius-field: 14px;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Rubriker ska inte hamna under den fasta navigationen vid ankarlänkar. */
+  scroll-padding-top: 6rem;
+  background: var(--background);
 }
 
 body {
@@ -25,40 +36,89 @@ body {
   overflow-x: hidden;
 }
 
-/*
-  Display-typografi: Archivo är en variabel font med bredd-axel (wdth).
-  Expanderad + tung + versal ger den typiska mode-/editorial-känslan
-  utan att dra in en extra font.
-*/
+/* ── Typografi ───────────────────────────────────────────────── */
+
+/* Display: Archivos breddaxel expanderad ger mode-/affischkänsla
+   utan att vi behöver ladda ytterligare ett typsnitt. */
 .display {
   font-variation-settings: "wdth" 125;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 0.95;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
 }
 
-/* Smalare variant för etiketter och små rubriker. */
+/* Liten versal etikett. Används sparsamt — se eyebrow-regeln i designskillen. */
 .label-wide {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-size: 0.7rem;
+  line-height: 1;
 }
 
-/* Tunn linje i temats huvudfärg med låg opacitet — används som avdelare. */
+/* ── Ytor ────────────────────────────────────────────────────── */
+
+/* Tunn avdelare i temats huvudfärg, låg opacitet. */
 .hairline {
   border-color: color-mix(in srgb, var(--primary) 14%, transparent);
 }
 
-/* Tactile feedback på alla knappar (fysisk "tryck"-känsla). */
-button:active:not(:disabled) {
-  transform: scale(0.98);
+/* ── Interaktion ─────────────────────────────────────────────── */
+
+/* Synlig fokusring för tangentbordsnavigering, aldrig vid musklick. */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* Respektera användare som stängt av rörelser. */
+/* Fysisk "tryck"-känsla på alla knappar. */
+button:active:not(:disabled),
+a:active {
+  transform: scale(0.985);
+}
+
+/* Hoppa-till-innehåll: osynlig tills den får fokus. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  transition: transform 0.2s;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ── Rörelse ─────────────────────────────────────────────────── */
+
+/* Varumärkesbandet. Två identiska halvor ger en sömlös loop. */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-x var(--marquee-duration, 34s) linear infinite;
+}
+
+/* Långsam rotation för stjärnmotivet. */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+/* Allt rörligt stannar för den som bett om mindre rörelse. */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+  .marquee-track,
+  .spin-slow {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
   }
 }
