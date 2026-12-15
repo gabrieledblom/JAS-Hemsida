@@ -35,6 +35,13 @@ export type Product = {
   details: string[];
   /** Markerar plagget som "Nyhet" i gridden. */
   isNew?: boolean;
+  /**
+   * Friställd bild till klädstången på startsidan: transparent bakgrund
+   * (webp eller png), plagget upprätt och huvans/kragens topp mitt i
+   * bildens överkant. Där sätter stången sin galgkrok. Saknas den visas
+   * images[0] i stället.
+   */
+  railImage?: string;
 };
 
 export const config = {
@@ -44,12 +51,12 @@ export const config = {
     /** Logotypen som fil. I koden används <Wordmark/> och <Sparkle/> istället. */
     logo: "/brand/logo.svg",
     email: "hej@jaxom.se",
-    instagram: "https://instagram.com/jaxom",
+    instagram: "https://instagram.com/jaxom.eu",
     /** Kort rad under hero-rubriken. Håll den under 20 ord. */
-    story: "Vi gör få plagg och gör dem ordentligt. Tunga tyger, raka snitt, färger som håller.",
+    story: "Hoodies i små upplagor, med motiv som syns på långt håll. När en upplaga är slut kommer något nytt.",
     /** Längre varumärkestext till sektionen längre ner på startsidan. */
     manifesto:
-      "Vi släpper inga kollektioner. Ett plagg tas fram när vi har något att tillföra, sys i tyger som tål att användas varje dag och ligger kvar så länge folk vill ha det. Blir något bra behöver det inte göras om nästa säsong.",
+      "Jaxom gör hoodies i små upplagor. Varje motiv ritas fram för sig, sätts på ett svart plagg och släpps i ett begränsat antal. Är det slut är det slut, och nästa släpp blir något nytt. Det är hela idén.",
   },
 
   theme: {
@@ -91,101 +98,73 @@ export const config = {
 
   products: [
     {
-      id: "orbit-hoodie",
-      name: "Orbit Hoodie",
+      id: "chase-your-dreams-rosa",
+      name: "Chase Your Dreams Rosa",
       description:
-        "Tung collegehoodie i 450 g borstad bomull. Boxig passform, dubbellagd huva och ribbade muddar som behåller formen.",
+        "Svart hoodie med Chase Your Dreams i upphöjd chenille över ryggen, där Your är rosa. Jaxom-stjärnan sitter broderad på huvan.",
       price: 199,
-      images: ["/placeholder/product-1.svg"],
-      sizes: ["XS", "S", "M", "L", "XL"],
-      colors: ["Svart", "Benvit", "Mossgrön"],
-      category: "Överdelar",
-      details: [
-        "450 g/m² borstad bomull, förkrympt",
-        "Boxig passform, ta en storlek ner för tajtare fall",
-        "Tvättas i 30° ut och in",
-      ],
-      isNew: true,
-    },
-    {
-      id: "static-tee",
-      name: "Static Tee",
-      description:
-        "Kraftig t-shirt i 240 g ekologisk bomull. Lite bredare över axeln, rak nedtill och med en nacklist som inte töjer sig.",
-      price: 199,
-      images: ["/placeholder/product-2.svg"],
-      sizes: ["XS", "S", "M", "L", "XL"],
-      colors: ["Svart", "Benvit", "Syrgrön"],
-      category: "Överdelar",
-      details: [
-        "240 g/m² ekologisk bomull",
-        "Rak, något bred passform",
-        "Tvättas i 30°, tål torktumling på låg värme",
-      ],
-    },
-    {
-      id: "drift-cargo",
-      name: "Drift Cargo",
-      description:
-        "Cargobyxa i tvättad ripstop med vida ben och fyra fickor som rymmer något på riktigt. Resår bak i midjan.",
-      price: 199,
-      images: ["/placeholder/product-3.svg"],
-      sizes: ["XS", "S", "M", "L", "XL"],
-      colors: ["Betonggrå", "Svart"],
-      category: "Byxor",
-      details: [
-        "Tvättad bomullsripstop",
-        "Vida ben, resår bak i midjan",
-        "Innerbenslängd 78 cm i storlek M",
-      ],
-    },
-    {
-      id: "halo-varsity",
-      name: "Halo Varsity",
-      description:
-        "Collegejacka med ullkropp, ärmar i läderimitation och tryckknappar i metall. Quiltat foder hela vägen ner.",
-      price: 199,
-      images: ["/placeholder/product-4.svg"],
+      images: ["/products/jaxom-rosa-sno.jpg"],
+      railImage: "/products/jaxom-rosa-rail.webp",
       sizes: ["S", "M", "L", "XL"],
-      colors: ["Svart/Benvit", "Mossgrön/Svart"],
-      category: "Ytterplagg",
+      colors: ["Svart"],
+      category: "Hoodies",
       details: [
-        "Ullblandning med ärmar i läderimitation",
-        "Quiltat foder, tryckknappar i metall",
-        "Kemtvätt",
+        "Chenillebokstäver på ryggen, Your i rosa",
+        "Broderad stjärna på huvan",
+        "Begränsad upplaga",
       ],
       isNew: true,
     },
     {
-      id: "loop-beanie",
-      name: "Loop Mössa",
+      id: "statue-hoodie",
+      name: "Statue Hoodie",
       description:
-        "Ribbstickad mössa i merinoull med dubbelvikt kant. Sitter tätt utan att klia.",
+        "Svart hoodie med en linjeteckning av en antik byst på ryggen och ett rött penseldrag över ögonen. Jaxom-stjärnan sitter broderad på huvan.",
       price: 199,
-      images: ["/placeholder/product-5.svg"],
-      sizes: ["One size"],
-      colors: ["Svart", "Benvit", "Syrgrön"],
-      category: "Accessoarer",
+      images: ["/products/jaxom-statue-sno.jpg"],
+      railImage: "/products/jaxom-statue-rail.webp",
+      sizes: ["S", "M", "L", "XL"],
+      colors: ["Svart"],
+      category: "Hoodies",
       details: [
-        "100 % merinoull",
-        "Dubbelvikt kant, one size",
-        "Handtvätt i kallt vatten",
+        "Vit linjeteckning med rött penseldrag på ryggen",
+        "Broderad stjärna på huvan",
+        "Begränsad upplaga",
+      ],
+      isNew: true,
+    },
+    {
+      id: "chase-your-dreams-kamo",
+      name: "Chase Your Dreams Kamo",
+      description:
+        "Svart hoodie med Chase Your Dreams i vit chenille över ryggen, där Your är i kamouflage. Jaxom-stjärnan sitter broderad på huvan.",
+      price: 199,
+      images: ["/products/jaxom-kamo-sno.jpg"],
+      railImage: "/products/jaxom-kamo-rail.webp",
+      sizes: ["S", "M", "L", "XL"],
+      colors: ["Svart"],
+      category: "Hoodies",
+      details: [
+        "Chenillebokstäver på ryggen, Your i kamouflage",
+        "Broderad stjärna på huvan",
+        "Begränsad upplaga",
       ],
     },
     {
-      id: "nova-sweatpants",
-      name: "Nova Sweatpants",
+      id: "chase-your-dreams-denim",
+      name: "Chase Your Dreams Denim",
       description:
-        "Mjukisbyxa i samma 450 g-tyg som Orbit. Avsmalnande ben, djupa sidfickor och dragsko i midjan.",
+        "Svart hoodie med Chase Your Dreams över ryggen, där Chase och Dreams är i denim och Your i vit chenille. Jaxom-stjärnan sitter broderad på huvan.",
       price: 199,
-      images: ["/placeholder/product-6.svg"],
-      sizes: ["XS", "S", "M", "L", "XL"],
-      colors: ["Svart", "Betonggrå"],
-      category: "Byxor",
+      images: ["/products/jaxom-denim-sno.jpg"],
+      railImage: "/products/jaxom-denim-rail.webp",
+      sizes: ["S", "M", "L", "XL"],
+      colors: ["Svart"],
+      category: "Hoodies",
       details: [
-        "450 g/m² borstad bomull",
-        "Avsmalnande ben, dragsko i midjan",
-        "Tvättas i 30° ut och in",
+        "Bokstäver i denim och chenille på ryggen",
+        "Broderad stjärna på huvan",
+        "Begränsad upplaga",
       ],
     },
   ] satisfies Product[],

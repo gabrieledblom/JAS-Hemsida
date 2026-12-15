@@ -39,12 +39,12 @@ export function ProductCard({
       </div>
 
       <div className="mt-3 flex items-baseline justify-between gap-3">
-        <h3 className="truncate text-sm font-semibold">{product.name}</h3>
+        <h3 className="min-w-0 text-sm font-semibold leading-snug">{product.name}</h3>
         <p className="shrink-0 text-sm tabular-nums opacity-70">{formatPrice(product.price)}</p>
       </div>
-      <p className="mt-0.5 text-xs opacity-70">
-        {product.colors.length} {product.colors.length === 1 ? "färg" : "färger"}
-      </p>
+      {product.colors.length > 1 && (
+        <p className="mt-0.5 text-xs opacity-70">{product.colors.length} färger</p>
+      )}
     </Link>
   );
 }

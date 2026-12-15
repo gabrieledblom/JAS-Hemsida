@@ -68,6 +68,7 @@ som skickas till Stripe. Ändra på ett ställe, så stämmer kassan.
   colors: ["Svart","Benvit","Mossgrön"],
   category: "Överdelar",       // kategorierna i butiksfiltret byggs av dessa
   details: ["450 g/m² borstad bomull", "…"],
+  railImage: "/products/orbit-rail.webp", // friställd bild till klädstången (valfri)
   isNew: true,                 // ger "Nyhet"-märket
 }
 ```
@@ -97,6 +98,21 @@ samma ton som sidbakgrunden, varken `#FFFFFF` (ljust läge) eller `#0E0E0E`
 och `#EDEDEA` och har en hårfin kant.
 
 ---
+
+### Klädstången på startsidan
+
+Sektionen "På stången" hänger upp hela sortimentet på en böjd stång.
+Man sveper eller klickar mellan plaggen och trycker på det som hänger
+framme för att välja storlek och lägga det i varukorgen direkt.
+
+- Varje produkt behöver en friställd bild i `railImage`: transparent
+  bakgrund (webp eller png), plagget upprätt och huvans eller kragens topp
+  mitt i bildens överkant, där galgkroken sätts.
+- Stången och golvskuggorna ritas i `<canvas>`
+  (`src/components/rail/clothing-rail.tsx`). Stången sviktar och plaggen
+  pendlar när man bläddrar, men allt står still för besökare som valt
+  mindre rörelse.
+- Färre än sju plagg hängs upp två gånger, så stången aldrig ser tom ut.
 
 ## 3. Logotyp
 
