@@ -68,7 +68,7 @@ som skickas till Stripe. Ändra på ett ställe, så stämmer kassan.
   colors: ["Svart","Benvit","Mossgrön"],
   category: "Överdelar",       // kategorierna i butiksfiltret byggs av dessa
   details: ["450 g/m² borstad bomull", "…"],
-  railImage: "/products/orbit-rail.webp", // friställd bild till klädstången (valfri)
+  railImages: ["/products/orbit-bak.webp", "/products/orbit-fram.webp"], // friställda bilder till klädstången (valfritt)
   isNew: true,                 // ger "Nyhet"-märket
 }
 ```
@@ -105,9 +105,10 @@ Sektionen "På stången" hänger upp hela sortimentet på en böjd stång.
 Man sveper eller klickar mellan plaggen och trycker på det som hänger
 framme för att välja storlek och lägga det i varukorgen direkt.
 
-- Varje produkt behöver en friställd bild i `railImage`: transparent
+- Varje produkt behöver friställda bilder i `railImages`: transparent
   bakgrund (webp eller png), plagget upprätt och huvans eller kragens topp
-  mitt i bildens överkant, där galgkroken sätts.
+  mitt i bildens överkant, där galgkroken sätts. Den första hänger på
+  stången, alla går att bläddra mellan när plagget öppnas.
 - Stången och golvskuggorna ritas i `<canvas>`
   (`src/components/rail/clothing-rail.tsx`). Stången sviktar och plaggen
   pendlar när man bläddrar, men allt står still för besökare som valt

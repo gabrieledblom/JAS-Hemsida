@@ -36,7 +36,9 @@ export const RailDetail = forwardRef<HTMLDivElement, Props>(function RailDetail(
   const { addItem } = useCart();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  const gallery = [product.railImage, ...product.images].filter(Boolean) as string[];
+  // Friställda bilder (rygg, framsida) om de finns, annars produktfotona.
+  const isCutout = Boolean(product.railImages?.length);
+  const gallery = isCutout ? (product.railImages as string[]) : product.images;
   const [image, setImage] = useState(0);
   const [size, setSize] = useState<string | null>(product.sizes.length === 1 ? product.sizes[0] : null);
   const [color, setColor] = useState(product.colors[0]);
@@ -66,7 +68,6 @@ export const RailDetail = forwardRef<HTMLDivElement, Props>(function RailDetail(
           transition: { type: "spring" as const, stiffness: 140, damping: 22, delay: 0.12 },
         };
 
-  const isCutout = image === 0 && Boolean(product.railImage);
 
   return (
     <motion.div
@@ -80,21 +81,26 @@ export const RailDetail = forwardRef<HTMLDivElement, Props>(function RailDetail(
       {/* ── Plagget ── */}
       <div className="relative md:col-span-7">
         <div className="relative flex h-[300px] items-center justify-center sm:h-[380px] md:h-[520px]">
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence mode="popLayout" initial={false}>
             {isCutout ? (
               <motion.div
-                key="cutout"
-                layoutId={layoutId}
+                key={gallery[image]}
+                // Första bilden delar layoutId med plagget på stången, så
+                // den glider dit. Övriga bilder tonar in på plats.
+                layoutId={image === 0 ? layoutId : undefined}
+                initial={image === 0 ? undefined : { opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.2 } }}
                 className="relative h-full"
                 transition={{ type: "spring", stiffness: 120, damping: 20 }}
               >
                 <Image
-                  src={gallery[0]}
-                  alt={`${product.name}, ryggen`}
-                  width={1200}
+                  src={gallery[image]}
+                  alt={`${product.name}, bild ${image + 1} av ${gallery.length}`}
+                  width={800}
                   height={800}
-                  priority
-                  sizes="(max-width: 768px) 95vw, 760px"
+                  priority={image === 0}
+                  sizes="(max-width: 768px) 95vw, 560px"
                   className="h-full w-auto max-w-full object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.2)]"
                 />
               </motion.div>
@@ -109,7 +115,7 @@ export const RailDetail = forwardRef<HTMLDivElement, Props>(function RailDetail(
               >
                 <Image
                   src={gallery[image]}
-                  alt={`${product.name}, bild ${image + 1}`}
+                  alt={`${product.name}, bild ${image + 1} av ${gallery.length}`}
                   fill
                   sizes="(max-width: 768px) 80vw, 420px"
                   className="object-cover"

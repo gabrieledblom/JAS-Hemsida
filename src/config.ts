@@ -36,12 +36,13 @@ export type Product = {
   /** Markerar plagget som "Nyhet" i gridden. */
   isNew?: boolean;
   /**
-   * Friställd bild till klädstången på startsidan: transparent bakgrund
-   * (webp eller png), plagget upprätt och huvans/kragens topp mitt i
-   * bildens överkant. Där sätter stången sin galgkrok. Saknas den visas
-   * images[0] i stället.
+   * Friställda bilder till klädstången på startsidan: transparent bakgrund
+   * (webp eller png), plagget upprätt och huvans eller kragens topp mitt i
+   * bildens överkant. Där sätter stången sin galgkrok. Den första bilden
+   * hänger på stången, alla visas när man öppnar plagget (t.ex. rygg och
+   * framsida). Saknas fältet används images i stället.
    */
-  railImage?: string;
+  railImages?: string[];
 };
 
 export const config = {
@@ -103,13 +104,14 @@ export const config = {
       description:
         "Svart hoodie med Chase Your Dreams i upphöjd chenille över ryggen, där Your är rosa. Jaxom-stjärnan sitter broderad på huvan.",
       price: 199,
-      images: ["/products/jaxom-rosa-sno.jpg"],
-      railImage: "/products/jaxom-rosa-rail.webp",
+      images: ["/products/jaxom-rosa-bak.jpg", "/products/jaxom-rosa-fram.jpg"],
+      railImages: ["/products/jaxom-rosa-bak-rail.webp", "/products/jaxom-rosa-fram-rail.webp"],
       sizes: ["S", "M", "L", "XL"],
       colors: ["Svart"],
       category: "Hoodies",
       details: [
         "Chenillebokstäver på ryggen, Your i rosa",
+        "Jaxom-logga med stjärna på bröstet",
         "Broderad stjärna på huvan",
         "Begränsad upplaga",
       ],
@@ -121,13 +123,14 @@ export const config = {
       description:
         "Svart hoodie med en linjeteckning av en antik byst på ryggen och ett rött penseldrag över ögonen. Jaxom-stjärnan sitter broderad på huvan.",
       price: 199,
-      images: ["/products/jaxom-statue-sno.jpg"],
-      railImage: "/products/jaxom-statue-rail.webp",
+      images: ["/products/jaxom-statue-bak.jpg", "/products/jaxom-statue-fram.jpg"],
+      railImages: ["/products/jaxom-statue-bak-rail.webp", "/products/jaxom-statue-fram-rail.webp"],
       sizes: ["S", "M", "L", "XL"],
       colors: ["Svart"],
       category: "Hoodies",
       details: [
         "Vit linjeteckning med rött penseldrag på ryggen",
+        "Jaxom-logga med stjärna på bröstet",
         "Broderad stjärna på huvan",
         "Begränsad upplaga",
       ],
@@ -139,13 +142,14 @@ export const config = {
       description:
         "Svart hoodie med Chase Your Dreams i vit chenille över ryggen, där Your är i kamouflage. Jaxom-stjärnan sitter broderad på huvan.",
       price: 199,
-      images: ["/products/jaxom-kamo-sno.jpg"],
-      railImage: "/products/jaxom-kamo-rail.webp",
+      images: ["/products/jaxom-kamo-bak.jpg", "/products/jaxom-kamo-fram.jpg"],
+      railImages: ["/products/jaxom-kamo-bak-rail.webp", "/products/jaxom-kamo-fram-rail.webp"],
       sizes: ["S", "M", "L", "XL"],
       colors: ["Svart"],
       category: "Hoodies",
       details: [
         "Chenillebokstäver på ryggen, Your i kamouflage",
+        "Jaxom-logga med stjärna på bröstet",
         "Broderad stjärna på huvan",
         "Begränsad upplaga",
       ],
@@ -154,15 +158,16 @@ export const config = {
       id: "chase-your-dreams-denim",
       name: "Chase Your Dreams Denim",
       description:
-        "Svart hoodie med Chase Your Dreams över ryggen, där Chase och Dreams är i denim och Your i vit chenille. Jaxom-stjärnan sitter broderad på huvan.",
+        "Marinblå hoodie med Chase Your Dreams över ryggen, där Chase och Dreams är i denim och Your i vit chenille. Jaxom-stjärnan sitter broderad på huvan.",
       price: 199,
-      images: ["/products/jaxom-denim-sno.jpg"],
-      railImage: "/products/jaxom-denim-rail.webp",
+      images: ["/products/jaxom-denim-bak.jpg", "/products/jaxom-denim-fram.jpg"],
+      railImages: ["/products/jaxom-denim-bak-rail.webp", "/products/jaxom-denim-fram-rail.webp"],
       sizes: ["S", "M", "L", "XL"],
-      colors: ["Svart"],
+      colors: ["Marinblå"],
       category: "Hoodies",
       details: [
         "Bokstäver i denim och chenille på ryggen",
+        "Jaxom-logga med stjärna på bröstet",
         "Broderad stjärna på huvan",
         "Begränsad upplaga",
       ],

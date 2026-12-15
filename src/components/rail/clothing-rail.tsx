@@ -18,7 +18,7 @@
     · Plaggen är vanliga DOM-element med 3D-transform, så de går att
       klicka på, läsas av skärmläsare och laddas via next/image.
 
-  Plaggen hämtas ur config.products (fältet railImage). Är sortimentet
+  Plaggen hämtas ur config.products (fältet railImages). Är sortimentet
   litet hängs det upp två gånger så stången aldrig ser tom ut.
 */
 
@@ -57,9 +57,9 @@ function geometryFor(width: number): Geometry {
   const mobile = width < 768;
   return {
     width,
-    height: mobile ? 440 : 600,
+    height: mobile ? 470 : 660,
     spacing: mobile ? Math.max(130, width * 0.38) : Math.min(340, Math.max(240, width * 0.22)),
-    garmentH: mobile ? 210 : 340,
+    garmentH: mobile ? 245 : 390,
     rodTop: mobile ? 44 : 56,
     baseSag: mobile ? 16 : 30,
   };
@@ -457,7 +457,7 @@ function RailGarment({
   const zIndex = useTransform(d, (v) => 100 - Math.round(Math.abs(v) * 10));
   const rotateZ = useTransform(swing, (s) => (reduceMotion ? 0 : s));
 
-  const src = product.railImage ?? product.images[0];
+  const src = product.railImages?.[0] ?? product.images[0];
 
   return (
     <motion.div
