@@ -48,7 +48,7 @@ export type Product = {
 export const config = {
   brand: {
     name: "Jaxom",
-    tagline: "Plagg med tyngd",
+    tagline: "For those who want to stand out",
     /** Logotypen som fil. I koden används <Wordmark/> och <Sparkle/> istället. */
     logo: "/brand/logo.svg",
     email: "hej@jaxom.se",
