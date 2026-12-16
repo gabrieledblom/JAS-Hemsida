@@ -33,7 +33,7 @@ export default function HomePage() {
           <Reveal className="md:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-accent">
               <Image
-                src="/products/jaxom-kamo-sno.jpg"
+                src="/products/jaxom-kamo-bak.jpg"
                 alt={`Plagg från ${config.brand.name}`}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
@@ -76,7 +76,7 @@ export default function HomePage() {
           <Reveal delay={0.08} className="md:col-span-5">
             <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-accent md:aspect-auto md:h-full md:min-h-72">
               <Image
-                src="/products/jaxom-denim-sno.jpg"
+                src="/products/jaxom-denim-bak.jpg"
                 alt="Chase Your Dreams Denim i snön"
                 fill
                 sizes="(max-width: 768px) 100vw, 36vw"
